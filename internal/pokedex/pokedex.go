@@ -1,23 +1,43 @@
 package pokedex
 
-type Pokemon struct {
-	name string
-}
+import (
+	"errors"
+	"fmt"
+
+	"github.com/314r/pokedexcli/internal/models"
+)
 
 type Pokedex struct {
-	entries map[string]Pokemon
+	entries map[string]models.ApiPokemon
 }
 
 func NewPokedex() *Pokedex {
 	p := &Pokedex{
-		entries: make(map[string]Pokemon),
+		entries: make(map[string]models.ApiPokemon),
 	}
 	return p
 }
 
-func (p *Pokedex) AddToPokedex(name string) {
-	newEntry := Pokemon{
-		name: name,
+func (p *Pokedex) AddToPokedex(pokemon models.ApiPokemon) {
+	p.entries[pokemon.Name] = pokemon
+}
+
+func (p *Pokedex) Inspect(name string) error {
+	entry, exists := p.entries[name]
+	if !exists {
+		return errors.New("you have not caught that pokemon")
 	}
-	p.entries[name] = newEntry
+	fmt.Println("Name:", entry.Name)
+	fmt.Println("Height:", entry.Height)
+	fmt.Println("Weight:", entry.Weight)
+	fmt.Println("Stats:")
+	for _, stat := range entry.Stats {
+		fmt.Printf("  -%s: %v\n", stat.Stat.Name, stat.BaseStat)
+	}
+	fmt.Println("Types:")
+	for _, typeInfo := range entry.Types {
+		fmt.Println("  -", typeInfo.Type.Name)
+	}
+	return nil
+
 }
