@@ -134,6 +134,11 @@ func allCommands() map[string]cliCommand {
 			description: "inspect your Pokemons",
 			callback:    commandInspect,
 		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "explore your pokedex",
+			callback:    commandPokedex,
+		},
 	}
 }
 
@@ -293,6 +298,11 @@ func commandCatch(cfg *config, param string) error {
 
 func commandInspect(cfg *config, param string) error {
 	cfg.pokedex.Inspect(param)
+	return nil
+}
+
+func commandPokedex(cfg *config, param string) error {
+	cfg.pokedex.ListAll()
 	return nil
 }
 

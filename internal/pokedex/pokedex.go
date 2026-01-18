@@ -41,3 +41,10 @@ func (p *Pokedex) Inspect(name string) error {
 	return nil
 
 }
+
+func (p *Pokedex) ListAll() error {
+	for _, entry := range p.entries {
+		fmt.Println(entry.Name)
+	}
+	return nil
+}
